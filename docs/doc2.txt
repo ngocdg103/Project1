@@ -1,0 +1,85 @@
+﻿BÁO CÁO MÔ TẢ ĐỀ TÀI
+1. Tên đề tài
+HỆ THỐNG GIÁM SÁT VÀ NHẬN DIỆN THÀNH VIÊN GIA ĐÌNH TRONG VIDEO CAMERA GIÁM SÁT BẰNG COMPUTER VISION
+2. Mục tiêu đề tài
+Đề tài hướng tới xây dựng một hệ thống thông minh hỗ trợ phân tích video camera giám sát gia đình nhằm tự động phát hiện, nhận diện các thành viên trong gia đình, phân biệt người nhà với người lạ và cảnh báo các hành vi/sự kiện bất thường theo thời gian thực.
+3. Phạm vi và chức năng chính
+* Quản lý luồng camera và nguồn video: Kết nối camera giám sát gia đình (RTSP/IP camera), hỗ trợ tải và lưu trữ video xem lại.
+* Phát hiện và nhận diện khuôn mặt: Phát hiện khuôn mặt trong khung hình, trích xuất đặc trưng và nhận diện chính xác các thành viên gia đình đã đăng ký.
+* Phân biệt người nhà và người lạ: Gán nhãn tên thành viên đối với người nhà, tự động đánh dấu và gửi cảnh báo khi phát hiện người lạ xuất hiện trong khu vực giám sát.
+* Theo dõi quỹ đạo di chuyển: Theo dõi chuyển động của từng người trong nhà (nhận diện theo Track ID), ghi nhận lịch sử ra/vào và thời gian xuất hiện ở từng khu vực.
+* Cảnh báo an ninh và sự kiện bất thường: Phát hiện người đột nhập vào khung giờ cấm, cảnh báo khi trẻ em/người già đến gần khu vực nguy hiểm (cầu thang, ban công).
+* Quản lý cơ sở dữ liệu thành viên và nhật ký: Đăng ký/cập nhật ảnh khuôn mặt thành viên gia đình, xem lịch sử nhận diện và truy xuất video sự kiện.
+Các chức năng hệ thống sẽ được xây dựng và trình bày cụ thể trong bản mô tả chức năng hệ thống: MÔ TẢ CHỨC NĂNG HỆ THỐNG - Google Docs 
+4. Định hướng kiến trúc hệ thống
+Pipeline xử lý chính:
+Luồng Video Camera → Tiền xử lý khung hình → Face Detection & Body Detection → Tracking → Face Recognition (Nhận diện thành viên) → Phân tích sự kiện & Cảnh báo → Lưu dữ liệu → Hiển thị giao diện.
+Hệ thống tích hợp mô hình nhận diện khuôn mặt kết hợp với thuật toán tracking đa đối tượng nhằm duy trì thông tin định danh ổn định ngay cả khi đối tượng quay lưng hoặc bị che khuất tạm thời.
+5. Công nghệ và thư viện dự kiến
+5.1. Ngôn ngữ lập trình: Python
+5.2. Các thư viện và framework
+Thành phần
+	Công nghệ dự kiến
+	Vai trò
+	Xử lý video và ảnh
+	OpenCV
+	Đọc video, trích xuất frame, xử lý ảnh, vẽ bounding box và quỹ đạo
+	Phát hiện người
+	YOLO
+	Phát hiện người trong từng frame
+	Theo dõi đa đối tượng
+	InsightFace / FaceNet / ByteTrack
+	Trích xuất đặc trưng khuôn mặt, nhận diện thành viên và duy trì Track ID qua các khung hình
+	Deep Learning
+	PyTorch
+	Nền tảng chạy và thử nghiệm mô hình học sâu
+	Phân tích dữ liệu
+	NumPy, Pandas
+	Xử lý tọa độ, thời gian, quỹ đạo và thống kê
+	Giao diện nguyên mẫu
+	Streamlit
+	Xây dựng giao diện tải video, xem kết quả và lọc dữ liệu
+	API backend khi cần
+	FastAPI
+	Cung cấp API giữa giao diện và các thành phần xử lý
+	Lưu trữ dữ liệu
+	PostgreSQL
+	Lưu trữ thông tin thành viên gia đình, vector đặc trưng khuôn mặt, nhật ký ra/vào và các cảnh báo sự kiện
+	Quản lý mã nguồn
+	GitHub
+	Quản lý phiên bản và phối hợp phát triển
+	Các công nghệ trên là định hướng ban đầu. Việc lựa chọn cuối cùng sẽ được quyết định sau khi thử nghiệm trên dữ liệu CCTV thực tế.
+5.3. Định hướng lựa chọn thuật toán
+* Phát hiện & Nhận diện khuôn mặt: Thử nghiệm các mô hình RetinaFace/YOLO-Face để phát hiện khuôn mặt và InsightFace/ArcFace để nhận diện thành viên gia đình với độ chính xác cao.
+* Theo dõi & Duy trì định danh: Tích hợp thuật toán ByteTrack kết hợp thông tin Re-ID khuôn mặt/trang phục để duy trì định danh khi thành viên di chuyển trong các khu vực quan sát.
+* Phân tích sự kiện an ninh: Đánh giá vị trí và thời gian di chuyển để kích hoạt cảnh báo người lạ đột nhập hoặc phát hiện các tình huống bất thường trong nhà.
+* Quản lý dữ liệu khuôn mặt: Lưu trữ và so khớp trích xuất vector đặc trưng (face embeddings) để tối ưu tốc độ nhận diện theo thời gian thực.
+6. Kế hoạch triển khai dự kiến
+Tuần 1, 2
+* Nghiên cứu mô hình phát hiện và nhận diện khuôn mặt (RetinaFace, InsightFace).
+* Thu thập và chuẩn bị dữ liệu ảnh khuôn mặt mẫu của các thành viên gia đình.
+* Xây dựng module phát hiện và trích xuất vector đặc trưng khuôn mặt.
+* Thử nghiệm nhận diện thành viên trên luồng video đơn giản.
+Tuần 3, 4
+* Tích hợp thuật toán tracking để duy trì định danh khi di chuyển.
+* Phát triển chức năng phân biệt người nhà - người lạ.
+* Xây dựng cơ chế phát hiện sự kiện xâm nhập/người lạ xuất hiện.
+* Đánh giá độ chính xác nhận diện trong điều kiện ánh sáng thay đổi hoặc che khuất.
+Tuần 5, 6
+* Xây dựng giao diện quản lý danh sách thành viên gia đình (đăng ký/sửa/xóa ảnh mẫu).
+* Thiết kế màn hình giám sát trực tiếp (Live view) hiển thị tên thành viên và cảnh báo.
+* Lưu trữ nhật ký nhận diện và lịch sử cảnh báo người lạ vào cơ sở dữ liệu.
+* Phát triển chức năng xem lại video và tìm kiếm lịch sử theo tên thành viên.
+Tuần 7, 8
+* Thử nghiệm hệ thống trên luồng video camera gia đình thực tế.
+* Tối ưu hóa độ trễ xử lý để phục vụ cảnh báo thời gian thực.
+* Đánh giá tính hiệu quả của cảnh báo an ninh và giảm thiểu cảnh báo giả.
+* Tổng kết kết quả, hoàn thiện báo cáo và đóng gói ứng dụng.
+7. Kết quả dự kiến
+Sản phẩm dự kiến là một ứng dụng có khả năng:
+1. Kết nối và xử lý luồng video trực tiếp từ camera giám sát gia đình.
+2. Tự động nhận diện chính xác các thành viên gia đình và phát hiện người lạ.
+3. Cảnh báo tức thì khi xuất hiện người lạ hoặc sự kiện xâm nhập bất thường.
+4. Giao diện quản lý thân thiện cho phép đăng ký thành viên và quản lý dữ liệu khuôn mặt.
+5. Tra cứu nhật ký xuất hiện và xem lại video sự kiện theo thời gian/thành viên.
+6. Hệ thống có khả năng mở rộng kết nối nhiều camera trong toàn bộ khuôn viên gia đình.

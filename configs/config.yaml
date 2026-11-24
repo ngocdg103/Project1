@@ -1,0 +1,43 @@
+# CCTV Family Security & Face Recognition System Configuration
+
+system:
+  name: "CCTV Family Security & Face Recognition"
+  version: "1.0.0"
+  device: "cuda" # or "cpu"
+
+database:
+  url: "sqlite:///data/cctv_system.db" # Default local database, can override with PostgreSQL
+  echo: false
+
+detection:
+  model_path: "yolo11n.pt" # Pretrained YOLO weights
+  conf_threshold: 0.35
+  iou_threshold: 0.45
+  target_classes: [0] # Class 0: person
+
+tracking:
+  tracker_type: "bytetrack"
+  track_high_thresh: 0.5
+  track_low_thresh: 0.1
+  new_track_thresh: 0.6
+  track_buffer: 30 # Frame buffer to preserve ID under occlusion
+  match_thresh: 0.8
+
+recognition:
+  model_name: "insightface-arcface" # or "facenet"
+  embedding_dim: 512
+  metric: "cosine" # "cosine" or "euclidean"
+  similarity_threshold: 0.55 # Threshold to classify as Family Member (below -> Stranger)
+  min_face_size: 40 # Minimum face bounding box size (px)
+  det_thresh: 0.6 # Face detection confidence threshold
+
+behavior:
+  loitering_time_threshold_seconds: 30.0 # Time considered loitering
+  stranger_alert_cooldown_seconds: 60.0
+  zones_config: "configs/zones.json"
+  enable_fall_detection: true
+
+storage:
+  members_dir: "data/members"
+  snapshots_dir: "data/snapshots"
+  outputs_dir: "outputs"

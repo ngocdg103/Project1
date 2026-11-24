@@ -1,0 +1,28 @@
+[
+  {
+    "zone_id": "zone_balcony_2f",
+    "name": "Khu vực Ban công Tầng 2",
+    "risk_level": "HIGH",
+    "description": "Khu vực nguy hiểm đối với trẻ em và người già",
+    "polygon": [
+      [100, 300],
+      [500, 300],
+      [500, 700],
+      [100, 700]
+    ],
+    "applies_to": ["children", "elderly", "strangers"]
+  },
+  {
+    "zone_id": "zone_front_gate",
+    "name": "Khu vực Cổng chính",
+    "risk_level": "MEDIUM",
+    "description": "Theo dõi lảng vảng và người lạ ban đêm",
+    "polygon": [
+      [200, 100],
+      [800, 100],
+      [800, 500],
+      [200, 500]
+    ],
+    "applies_to": ["strangers"]
+  }
+]

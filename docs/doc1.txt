@@ -1,0 +1,48 @@
+﻿HỆ THỐNG: Hệ thống giám sát an ninh gia đình thông minh tích hợp Computer Vision theo dõi, nhận diện và phát hiện hành vi bất thường.
+
+
+1. Quản lý thành viên gia đình 
+1.1. Thêm mới và hồ sơ thành viên
+* Cho phép thêm mới thông tin thành viên gia đình (Họ tên, Quan hệ/Vai trò, Tuổi/Ngày sinh, Ghi chú an toàn).
+* Tải lên một hoặc nhiều ảnh khuôn mặt đăng ký làm dữ liệu mẫu.
+* Trích xuất và lưu trữ đặc trưng khuôn mặt (Face Embedding Vector) vào cơ sở dữ liệu.
+* Hỗ trợ cập nhật, bổ sung hoặc xóa dữ liệu ảnh mẫu của thành viên.
+1.2. Danh sách và tìm kiếm thành viên
+* Hiển thị danh sách các thành viên gia đình đã đăng ký trong hệ thống.
+* Tìm kiếm thành viên theo tên hoặc vai trò trong gia đình.
+* Xem lịch sử xuất hiện và các cảnh báo liên quan đến từng thành viên.
+2. Xử lý Video (Video Processing)
+* Tiếp nhận luôn nguồn dữ liệu video giám sát trực tiếp (Real-time Stream/CCTV) hoặc tệp video tải lên.
+* Tách video thành các khung hình (frames) để đưa vào đường ống phân tích (pipeline).
+* Quản lý luồng xử lý và tối ưu tốc độ phân tích khung hình (FPS).
+3. Phát hiện người trong video 
+* Sử dụng mô hình AI (như YOLO/SSD) để tự động phát hiện người trong từng khung hình.
+* Xác định tọa độ vị trí người bằng khung hình chữ nhật (Bounding Box).
+* Trích xuất vùng ảnh người (Crop Person Region) để chuyển sang các bước nhận diện và phân tích tiếp theo.
+4. Theo dõi đa đối tượng (Multi-Object Tracking)
+* Gán mã định danh duy nhất (TrackID) cho từng người xuất hiện trong video.
+* Duy trì vết di chuyển (Trajectory) của đối tượng qua chuỗi các khung hình liên tiếp.
+* Xử lý các trường hợp mất dấu tạm thời do bị che khuất (Occlusion) hoặc di chuyển nhanh.
+5. Nhận diện thành viên gia đình 
+* Trích xuất khuôn mặt từ vùng ảnh người được phát hiện.
+* Trích xuất đặc trưng khuôn mặt (Face Embedding Vector) hiện tại.
+* So sánh khoảng cách vectơ (Cosine Similarity / Euclidean Distance) với cơ sở dữ liệu thành viên.
+* Nếu vượt ngưỡng độ tin cậy (Threshold): Gán nhãn tên thành viên gia đình tương ứng cho TrackID.
+Nếu dưới ngưỡng: Đánh dấu nhãn đối tượng là "Người lạ" (Stranger/Unknown).
+6. Hiển thị kết quả phân tích 
+* Vẽ trực tiếp Bounding Box quanh đối tượng trên khung hình video xuất ra.
+* Hiển thị thông tin thông báo nhãn (Tên thành viên / "Người lạ") đi kèm TrackID và độ tin cậy.
+* Hiển thị đường vết quỹ đạo di chuyển (Tracking Trail) của đối tượng.
+7. Phát hiện hành vi bất thường 
+* Phát hiện sự xuất hiện của "Người lạ" trong khu vực giám sát.
+* Phát hiện đối tượng lảng vảng (Loitering Detection): Hiện diện trong khu vực lâu hơn ngưỡng thời gian quy định.
+* Phát hiện xâm nhập khu vực cấm/nguy hiểm (Restricted Zone Intrusion).
+* Phát hiện hành vi té ngã / đột quỵ (Fall Detection - tùy chọn mở rộng).
+* Gửi cảnh báo thời gian thực (Real-time Alerts/Notifications) kèm hình ảnh/clip vi phạm cho người quản lý gia đình.
+8. Luồng hoạt động tổng thể 
+* Bước 1: Nhận luồng Video (Stream/Upload Video) -> Tách khung hình (Extract Frames).
+* Bước 2: Phát hiện người (Person Detection) -> Xác định Bounding Box.
+* Bước 3: Theo dõi đối tượng (Multi-Object Tracking) -> Gán TrackID duy nhất.
+* Bước 4: Nhận diện khuôn mặt (Face Recognition) -> So sánh DB -> Gán nhãn (Tên thành viên / "Người lạ").
+* Bước 5: Phân tích hành vi & Sự kiện (Behavior Analysis) -> Kiểm tra thời gian hiện diện, khu vực, hành vi bất thường.
+* Bước 6: Hiển thị kết quả & Cảnh báo (Display & Alert) -> Vẽ Bounding Box, TrackID, Nhãn, Quỹ đạo -> Phát cảnh báo nếu phát hiện bất thường.

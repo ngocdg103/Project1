@@ -218,3 +218,44 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# SQLite Database & Local Media
+*.sqlite3
+*.db
+data/cctv_system.db
+data/members/*
+!data/members/.gitkeep
+data/snapshots/*
+!data/snapshots/.gitkeep
+outputs/*
+!outputs/.gitkeep
+
+# Local datasets, media, model checkpoints and biometric exports
+/datasets/
+/data/evidences/
+/data/ground_truth/
+/results/
+/data/biometrics/
+/data/face_embeddings/
+/data/person_crops/
+*.tar.xz
+*.tar.gz
+*.zip
+*.7z
+*.rar
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.bmp
+*.npy
+*.npz
+.env.*
