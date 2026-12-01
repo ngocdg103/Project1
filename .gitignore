@@ -238,6 +238,8 @@ outputs/*
 /data/biometrics/
 /data/face_embeddings/
 /data/person_crops/
+/data/face_samples/
+/models/
 *.tar.xz
 *.tar.gz
 *.zip

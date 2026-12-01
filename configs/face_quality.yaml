@@ -1,0 +1,22 @@
+# Task 03 defaults. Person Detection keeps the existing Task 02 configuration.
+detector:
+  confidence: 0.40
+  nms: 0.40
+  frame_size: 480
+  crop_size: 320
+  crop_padding: 0.12
+  ambiguous_iou: 0.50
+  aligned_size: 112
+quality:
+  min_size: 48
+  min_eye_distance: 16
+  min_confidence: 0.55
+  min_blur: 35
+  min_brightness: 55
+  max_brightness: 210
+  min_contrast: 16
+  max_dark_fraction: 0.35
+  max_bright_fraction: 0.25
+  max_illumination_gap: 65
+  max_roll: 25
+  max_asymmetry: 0.38

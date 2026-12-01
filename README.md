@@ -181,3 +181,20 @@ python -m unittest discover tests -v
 ```
 
 Với nguồn khác, dùng `--dataset video --video đường_dẫn.mp4` hoặc `--dataset video --camera-index 0`. Thêm `--output-fps` khi nguồn thiếu metadata FPS. Các thư mục dữ liệu và kết quả Task 02 được Git bỏ qua.
+
+## Task 03 — Face Detection và Face Quality
+
+SCRFD-500M phát hiện mặt trên crop người (A) và toàn khung hình (B). Cả hai nhánh dùng cùng JPEG nguồn. Pipeline trả về box, 5 landmark, các thước đo chất lượng trên ảnh gốc và ảnh căn chỉnh cho mẫu đạt chuẩn. Các thông số độc lập nằm trong `configs/face_quality.yaml`. Trạng thái `AMBIGUOUS` chỉ liên quan đến quan hệ giữa crop người và các ứng viên mặt.
+
+Đặt `det_500m.onnx` từ gói `buffalo_sc.zip` vào `models/scrfd_det_500m.onnx`. SHA-256 của tệp đã kiểm thử là `5e4447f50245bbd7966bd6c0fa52938c61474a04ec7def48753668a9d8b4ea3a`. Trọng số InsightFace dùng cho nghiên cứu phi thương mại. [Gói phát hành](https://github.com/deepinsight/insightface/releases/tag/v0.7) · [Điều kiện dùng model](https://github.com/deepinsight/insightface/tree/master/model_zoo)
+
+```powershell
+python -m src.pipeline.face_detection --person-cache outputs/ChokePoint/full_demo --sequence P1E_S1_C1 --start 110 --stride 10 --limit 25 --sample-crops 4 --output outputs/ChokePoint/face_detection/local_demo
+python -m src.pipeline.face_evaluation --predictions outputs/ChokePoint/face_detection/local_demo --annotations outputs/ChokePoint/annotations/annotations.json --frames-root datasets/ChokePoint/images --video-sequence P1E_S1_C1 --output outputs/ChokePoint/face_detection/local_evaluation
+python -m scripts.plot_face_results --predictions outputs/ChokePoint/face_detection/local_demo --evaluation outputs/ChokePoint/face_detection/local_evaluation --output outputs/ChokePoint/face_detection/local_charts
+python -m unittest discover tests
+```
+
+Bỏ `--person-cache` để chạy YOLO trực tiếp. Cache Task 02 kiểm tra danh sách ảnh, metadata, kích thước ảnh, cấu hình và checksum checkpoint. Bỏ tùy chọn chọn mẫu để chạy toàn camera hoặc bỏ `--sequence` để chạy cả chín luồng. `--sample-crops` giới hạn mẫu lưu cho mỗi nhóm trạng thái và phương án trong từng luồng. Các lần chạy cần thư mục đầu ra mới.
+
+`annotated.mp4` đặt A ở bên trái và B ở bên phải. `predictions.jsonl` có một object trên mỗi detection. `frames.jsonl` lưu cả frame có 0 mặt hoặc ảnh lỗi. Lệnh evaluation đọc JSON nhãn đã chuẩn hóa từ XML và ghi riêng coverage, NME và video đối chiếu. Quy tắc ghép yêu cầu hai mắt nhãn nằm trong box dự đoán, NME ≤ 0,25 và ghép một-một. Hai chỉ số này mô tả phần ảnh có nhãn mắt. Các ảnh mặt và kết quả định lượng lưu cục bộ trong `outputs/`.
